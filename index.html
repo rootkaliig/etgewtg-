@@ -1,0 +1,1752 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 عزازيل - النظام الذكي المتطور</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&amp;family=Orbitron:wght@400;700;900&amp;display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        orbitron: ['Orbitron', 'monospace']
+                    },
+                    colors: {
+                        primary: '#5D5CDE',
+                        dark: '#0a0a0a',
+                        matrix: '#00ff41',
+                        neon: '#39ff14'
+                    },
+                    animation: {
+                        'matrix-rain': 'matrix-rain 3s linear infinite',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate'
+                    }
+                }
+            },
+            darkMode: 'class'
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        .orbitron { font-family: 'Orbitron', monospace; }
+        
+        /* Matrix Animation */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        }
+        
+        .matrix-rain {
+            position: absolute;
+            top: -100px;
+            color: #00ff41;
+            font-family: 'Orbitron', monospace;
+            font-size: 14px;
+            animation: matrix-rain 3s linear infinite;
+            opacity: 0.7;
+        }
+        
+        @keyframes matrix-rain {
+            0% { transform: translateY(-100px); opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+        
+        @keyframes pulse-glow {
+            from { box-shadow: 0 0 20px #00ff41, 0 0 40px #00ff41, 0 0 60px #00ff41; }
+            to { box-shadow: 0 0 30px #00ff41, 0 0 60px #00ff41, 0 0 90px #00ff41; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00ff41, 0 0 20px #00ff41, 0 0 30px #00ff41; }
+            to { text-shadow: 0 0 20px #00ff41, 0 0 30px #00ff41, 0 0 40px #00ff41; }
+        }
+        
+        .cyber-card {
+            background: linear-gradient(135deg, rgba(0,255,65,0.1) 0%, rgba(93,92,222,0.1) 100%);
+            border: 2px solid rgba(0,255,65,0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .neon-text {
+            color: #00ff41;
+            text-shadow: 0 0 10px #00ff41, 0 0 20px #00ff41;
+        }
+        
+        .hologram {
+            background: linear-gradient(45deg, transparent 30%, rgba(0,255,65,0.1) 50%, transparent 70%);
+            background-size: 200% 200%;
+            animation: hologram 3s ease-in-out infinite;
+        }
+        
+        @keyframes hologram {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Voice Animation */
+        .voice-wave {
+            width: 4px;
+            height: 20px;
+            background: #00ff41;
+            margin: 0 2px;
+            border-radius: 2px;
+            animation: voice-wave 0.5s ease-in-out infinite alternate;
+        }
+        
+        .voice-wave:nth-child(2) { animation-delay: 0.1s; }
+        .voice-wave:nth-child(3) { animation-delay: 0.2s; }
+        .voice-wave:nth-child(4) { animation-delay: 0.3s; }
+        .voice-wave:nth-child(5) { animation-delay: 0.4s; }
+        
+        @keyframes voice-wave {
+            0% { height: 20px; }
+            100% { height: 5px; }
+        }
+        
+        .video-call-modal {
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(20px);
+        }
+        
+        .azazil-avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #00ff41 0%, #39ff14 50%, #00aa2e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 0 50px #00ff41;
+        }
+    </style>
+<script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.bd4eeeb8e8e02052ee92.js"></script></head>
+<body class="min-h-screen bg-dark text-white overflow-x-hidden">
+    <!-- Matrix Background -->
+    <div class="matrix-bg" id="matrixBg"></div>
+    
+    <!-- Header -->
+    <header class="relative z-10 bg-black/80 backdrop-blur-md border-b border-matrix/30">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="azazil-avatar" style="width: 60px; height: 60px; font-size: 1.5rem;">🤖</div>
+                    <div>
+                        <h1 class="text-2xl font-bold neon-text orbitron">عــزازيــل</h1>
+                        <p class="text-sm text-matrix/70">النظام الذكي المتطور</p>
+                    </div>
+                </div>
+                
+                <!-- Communication Controls -->
+                <div class="flex items-center space-x-4">
+                    <!-- Voice Call -->
+                    <button onclick="startVoiceCall()" class="cyber-card p-3 rounded-lg hover:animate-pulse-glow transition-all">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xl">📞</span>
+                            <span class="hidden md:inline">اتصال صوتي</span>
+                        </div>
+                    </button>
+                    
+                    <!-- Video Call -->
+                    <button onclick="startVideoCall()" class="cyber-card p-3 rounded-lg hover:animate-pulse-glow transition-all">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xl">📹</span>
+                            <span class="hidden md:inline">اتصال فيديو</span>
+                        </div>
+                    </button>
+                    
+                    <!-- AI Status -->
+                    <div class="cyber-card p-3 rounded-lg">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-matrix rounded-full animate-pulse"></div>
+                            <span class="text-sm neon-text orbitron">نشط</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="relative z-10 bg-black/60 backdrop-blur-md border-b border-matrix/20">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex flex-wrap gap-2 justify-center">
+                <button onclick="showSection('home')" class="nav-btn cyber-card px-4 py-2 rounded-lg hover:animate-pulse-glow transition-all neon-text">
+                    🏠 الرئيسية
+                </button>
+                <button onclick="showSection('azazilBot')" class="nav-btn cyber-card px-4 py-2 rounded-lg hover:animate-pulse-glow transition-all neon-text">
+                    🤖 عزازيل المتطور
+                </button>
+                <button onclick="showSection('training')" class="nav-btn cyber-card px-4 py-2 rounded-lg hover:animate-pulse-glow transition-all neon-text">
+                    🎯 التدريب الذكي
+                </button>
+                <button onclick="showSection('generator')" class="nav-btn cyber-card px-4 py-2 rounded-lg hover:animate-pulse-glow transition-all neon-text">
+                    ⚡ مولد المحتوى
+                </button>
+                <button onclick="showSection('analytics')" class="nav-btn cyber-card px-4 py-2 rounded-lg hover:animate-pulse-glow transition-all neon-text">
+                    📊 التحليلات
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="relative z-10 container mx-auto px-4 py-8 section">
+        <!-- Hero Section -->
+        <div class="text-center mb-12">
+            <div class="azazil-avatar mx-auto mb-6">🤖</div>
+            <h1 class="text-6xl font-bold neon-text orbitron mb-4 animate-glow">عزازيل</h1>
+            <h2 class="text-2xl text-matrix mb-6">النظام الذكي المتطور للتعلم والتدريب</h2>
+            <p class="text-lg text-gray-300 max-w-3xl mx-auto mb-8">
+                مرحباً بك في عالم عزازيل، حيث الذكاء الاصطناعي يلتقي بالإبداع. أنا عزازيل، روبوتك الذكي المتطور، 
+                جاهز لمساعدتك في التعلم، التدريب، وتوليد المحتوى بطرق ثورية ومبتكرة.
+            </p>
+            
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="cyber-card p-6 rounded-xl hologram">
+                    <div class="text-3xl font-bold neon-text orbitron" id="homeIQ">200+</div>
+                    <div class="text-sm text-matrix">معدل الذكاء</div>
+                </div>
+                <div class="cyber-card p-6 rounded-xl hologram">
+                    <div class="text-3xl font-bold neon-text orbitron" id="homeQuestions">50,000+</div>
+                    <div class="text-sm text-matrix">سؤال مولد</div>
+                </div>
+                <div class="cyber-card p-6 rounded-xl hologram">
+                    <div class="text-3xl font-bold neon-text orbitron" id="homeUsers">10,000+</div>
+                    <div class="text-sm text-matrix">مستخدم نشط</div>
+                </div>
+                <div class="cyber-card p-6 rounded-xl hologram">
+                    <div class="text-3xl font-bold neon-text orbitron" id="homeAccuracy">99.9%</div>
+                    <div class="text-sm text-matrix">دقة النظام</div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="flex flex-wrap gap-4 justify-center">
+                <button onclick="startQuickChat()" class="cyber-card px-8 py-4 rounded-lg hover:animate-pulse-glow transition-all text-lg font-semibold">
+                    💬 دردشة سريعة
+                </button>
+                <button onclick="generateQuickContent()" class="cyber-card px-8 py-4 rounded-lg hover:animate-pulse-glow transition-all text-lg font-semibold">
+                    ⚡ توليد سريع
+                </button>
+                <button onclick="startVoiceCall()" class="cyber-card px-8 py-4 rounded-lg hover:animate-pulse-glow transition-all text-lg font-semibold">
+                    🎤 محادثة صوتية
+                </button>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            <!-- AI Chat -->
+            <div class="cyber-card p-6 rounded-xl hologram">
+                <div class="text-4xl mb-4">🧠</div>
+                <h3 class="text-xl font-bold neon-text mb-3">ذكاء اصطناعي متطور</h3>
+                <p class="text-gray-300 mb-4">محادثات ذكية مع فهم عميق للسياق والمعنى</p>
+                <ul class="text-sm text-matrix space-y-1">
+                    <li>• معالجة اللغة الطبيعية</li>
+                    <li>• فهم السياق والمشاعر</li>
+                    <li>• ردود ذكية ومتطورة</li>
+                </ul>
+            </div>
+
+            <!-- Voice & Video -->
+            <div class="cyber-card p-6 rounded-xl hologram">
+                <div class="text-4xl mb-4">🎙️</div>
+                <h3 class="text-xl font-bold neon-text mb-3">تواصل صوتي ومرئي</h3>
+                <p class="text-gray-300 mb-4">اتصالات صوتية وفيديو مع عزازيل</p>
+                <ul class="text-sm text-matrix space-y-1">
+                    <li>• مكالمات صوتية ذكية</li>
+                    <li>• اتصال فيديو تفاعلي</li>
+                    <li>• تحليل الصوت والصورة</li>
+                </ul>
+            </div>
+
+            <!-- Content Generation -->
+            <div class="cyber-card p-6 rounded-xl hologram">
+                <div class="text-4xl mb-4">⚡</div>
+                <h3 class="text-xl font-bold neon-text mb-3">توليد المحتوى</h3>
+                <p class="text-gray-300 mb-4">إنشاء أسئلة وأجوبة ومحتوى تعليمي</p>
+                <ul class="text-sm text-matrix space-y-1">
+                    <li>• أسئلة ذكية متنوعة</li>
+                    <li>• أجوبة مفصلة ودقيقة</li>
+                    <li>• محتوى تعليمي مخصص</li>
+                </ul>
+            </div>
+
+            <!-- Advanced Training -->
+            <div class="cyber-card p-6 rounded-xl hologram">
+                <div class="text-4xl mb-4">🎯</div>
+                <h3 class="text-xl font-bold neon-text mb-3">تدريب متقدم</h3>
+                <p class="text-gray-300 mb-4">أنظمة تدريب ذكية وتكيفية</p>
+                <ul class="text-sm text-matrix space-y-1">
+                    <li>• تدريب تكيفي ذكي</li>
+                    <li>• تحليل الأداء الفوري</li>
+                    <li>• مسارات تعلم مخصصة</li>
+                </ul>
+            </div>
+
+            <!-- Analytics -->
+            <div class="cyber-card p-6 rounded-xl hologram">
+                <div class="text-4xl mb-4">📊</div>
+                <h3 class="text-xl font-bold neon-text mb-3">تحليلات متقدمة</h3>
+                <p class="text-gray-300 mb-4">إحصائيات وتحليلات ذكية للأداء</p>
+                <ul class="text-sm text-matrix space-y-1">
+                    <li>• تتبع التقدم الذكي</li>
+                    <li>• توصيات مخصصة</li>
+                    <li>• تقارير تفصيلية</li>
+                </ul>
+            </div>
+
+            <!-- Multi-Language -->
+            <div class="cyber-card p-6 rounded-xl hologram">
+                <div class="text-4xl mb-4">🌍</div>
+                <h3 class="text-xl font-bold neon-text mb-3">دعم متعدد اللغات</h3>
+                <p class="text-gray-300 mb-4">تواصل بلغات متعددة مع ترجمة فورية</p>
+                <ul class="text-sm text-matrix space-y-1">
+                    <li>• العربية والإنجليزية</li>
+                    <li>• ترجمة فورية ذكية</li>
+                    <li>• فهم اللهجات المحلية</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Live Chat Teaser -->
+        <div class="cyber-card p-8 rounded-xl hologram text-center">
+            <h3 class="text-2xl font-bold neon-text mb-4">جرب عزازيل الآن!</h3>
+            <p class="text-gray-300 mb-6">ابدأ محادثة مع عزازيل واكتشف قدراته المذهلة</p>
+            <div class="flex flex-wrap gap-4 justify-center">
+                <button onclick="showSection('azazilBot')" class="bg-matrix text-black px-8 py-3 rounded-lg font-bold hover:bg-neon transition-all">
+                    🤖 محادثة نصية
+                </button>
+                <button onclick="startVoiceCall()" class="bg-primary text-white px-8 py-3 rounded-lg font-bold hover:bg-purple-600 transition-all">
+                    🎤 محادثة صوتية
+                </button>
+                <button onclick="startVideoCall()" class="bg-red-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-red-700 transition-all">
+                    📹 مكالمة فيديو
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Azazil Bot Section -->
+    <section id="azazilBot" class="relative z-10 container mx-auto px-4 py-8 section hidden">
+        <div class="max-w-6xl mx-auto">
+            <!-- Azazil Header -->
+            <div class="text-center mb-8">
+                <div class="azazil-avatar mx-auto mb-4">🤖</div>
+                <h2 class="text-4xl font-bold neon-text orbitron mb-2">عزازيل المتطور</h2>
+                <p class="text-lg text-matrix">روبوت الذكاء الاصطناعي الأكثر تطوراً</p>
+            </div>
+
+            <!-- AI Status Dashboard -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="cyber-card p-6 rounded-xl text-center hologram">
+                    <div class="text-2xl font-bold neon-text orbitron" id="azazilIQ">197</div>
+                    <div class="text-sm text-matrix">معدل الذكاء</div>
+                    <div class="w-full bg-gray-700 rounded-full h-2 mt-2">
+                        <div class="bg-matrix h-2 rounded-full" style="width: 98.5%"></div>
+                    </div>
+                </div>
+                
+                <div class="cyber-card p-6 rounded-xl text-center hologram">
+                    <div class="text-2xl font-bold neon-text orbitron" id="azazilKnowledge">99.7%</div>
+                    <div class="text-sm text-matrix">قاعدة المعرفة</div>
+                    <div class="w-full bg-gray-700 rounded-full h-2 mt-2">
+                        <div class="bg-matrix h-2 rounded-full animate-pulse" style="width: 99.7%"></div>
+                    </div>
+                </div>
+                
+                <div class="cyber-card p-6 rounded-xl text-center hologram">
+                    <div class="text-2xl font-bold neon-text orbitron" id="azazilSpeed">847ms</div>
+                    <div class="text-sm text-matrix">سرعة الاستجابة</div>
+                    <div class="w-full bg-gray-700 rounded-full h-2 mt-2">
+                        <div class="bg-matrix h-2 rounded-full" style="width: 95%"></div>
+                    </div>
+                </div>
+                
+                <div class="cyber-card p-6 rounded-xl text-center hologram">
+                    <div class="text-2xl font-bold neon-text orbitron" id="azazilActive">24/7</div>
+                    <div class="text-sm text-matrix">نشط دائماً</div>
+                    <div class="flex justify-center mt-2">
+                        <div class="w-3 h-3 bg-matrix rounded-full animate-pulse"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Chat Interface -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Chat Area -->
+                <div class="lg:col-span-2">
+                    <div class="cyber-card rounded-xl p-6 h-96 mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold neon-text">💬 محادثة مع عزازيل</h3>
+                            <div class="flex items-center space-x-2">
+                                <div id="voiceIndicator" class="hidden flex items-center space-x-1">
+                                    <div class="voice-wave"></div>
+                                    <div class="voice-wave"></div>
+                                    <div class="voice-wave"></div>
+                                    <div class="voice-wave"></div>
+                                    <div class="voice-wave"></div>
+                                </div>
+                                <button onclick="toggleVoiceInput()" id="voiceBtn" class="cyber-card p-2 rounded-lg hover:animate-pulse-glow">
+                                    🎤
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="chatMessages" class="h-64 overflow-y-auto mb-4 space-y-3 p-4 bg-black/30 rounded-lg">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-matrix rounded-full flex items-center justify-center text-black font-bold">🤖</div>
+                                <div class="bg-matrix/20 p-3 rounded-lg flex-1">
+                                    <p class="text-matrix">مرحباً! أنا عزازيل، مساعدك الذكي المتطور. كيف يمكنني مساعدتك اليوم؟</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-3">
+                            <input type="text" id="chatInput" placeholder="اكتب رسالتك هنا..." class="flex-1 bg-black/50 border border-matrix/30 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:border-matrix focus:outline-none">
+                            <button onclick="sendMessage()" class="bg-matrix text-black px-6 py-3 rounded-lg font-bold hover:bg-neon transition-all">
+                                📤
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Control Panel -->
+                <div class="space-y-6">
+                    <!-- Voice Controls -->
+                    <div class="cyber-card p-6 rounded-xl">
+                        <h3 class="text-lg font-bold neon-text mb-4">🎙️ التحكم الصوتي</h3>
+                        <div class="space-y-3">
+                            <button onclick="startVoiceCall()" class="w-full cyber-card p-3 rounded-lg hover:animate-pulse-glow transition-all">
+                                📞 اتصال صوتي
+                            </button>
+                            <button onclick="startVideoCall()" class="w-full cyber-card p-3 rounded-lg hover:animate-pulse-glow transition-all">
+                                📹 اتصال فيديو
+                            </button>
+                            <button onclick="startVoiceRecording()" class="w-full cyber-card p-3 rounded-lg hover:animate-pulse-glow transition-all">
+                                🎵 تسجيل صوتي
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="cyber-card p-6 rounded-xl">
+                        <h3 class="text-lg font-bold neon-text mb-4">⚡ إجراءات سريعة</h3>
+                        <div class="space-y-3">
+                            <button onclick="generateQuickContent()" class="w-full cyber-card p-3 rounded-lg hover:animate-pulse-glow transition-all">
+                                🎯 توليد محتوى
+                            </button>
+                            <button onclick="analyzeText()" class="w-full cyber-card p-3 rounded-lg hover:animate-pulse-glow transition-all">
+                                📊 تحليل النص
+                            </button>
+                            <button onclick="translateText()" class="w-full cyber-card p-3 rounded-lg hover:animate-pulse-glow transition-all">
+                                🌍 ترجمة فورية
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- System Status -->
+                    <div class="cyber-card p-6 rounded-xl">
+                        <h3 class="text-lg font-bold neon-text mb-4">⚙️ حالة النظام</h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between">
+                                <span>استخدام المعالج:</span>
+                                <span class="neon-text">23%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>استخدام الذاكرة:</span>
+                                <span class="neon-text">67%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>سرعة الشبكة:</span>
+                                <span class="neon-text">542 Mbps</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>وقت التشغيل:</span>
+                                <span class="neon-text">847 ساعة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Generator Section -->
+    <section id="generator" class="relative z-10 container mx-auto px-4 py-8 section hidden">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold neon-text orbitron text-center mb-8">⚡ مولد المحتوى المتطور</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Generation Controls -->
+                <div class="cyber-card p-6 rounded-xl">
+                    <h3 class="text-xl font-bold neon-text mb-6">🎛️ إعدادات التوليد</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-matrix font-semibold mb-2">📝 الموضوع:</label>
+                            <input type="text" id="generatorTopic" placeholder="أدخل الموضوع..." class="w-full bg-black/50 border border-matrix/30 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:border-matrix focus:outline-none">
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-matrix font-semibold mb-2">🔢 عدد الأسئلة:</label>
+                                <select id="generatorCount" class="w-full bg-black/50 border border-matrix/30 rounded-lg px-4 py-3 text-white focus:border-matrix focus:outline-none">
+                                    <option value="5">5 أسئلة</option>
+                                    <option value="10" selected="">10 أسئلة</option>
+                                    <option value="20">20 سؤال</option>
+                                    <option value="50">50 سؤال</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-matrix font-semibold mb-2">📊 المستوى:</label>
+                                <select id="generatorLevel" class="w-full bg-black/50 border border-matrix/30 rounded-lg px-4 py-3 text-white focus:border-matrix focus:outline-none">
+                                    <option value="beginner">مبتدئ</option>
+                                    <option value="intermediate" selected="">متوسط</option>
+                                    <option value="advanced">متقدم</option>
+                                    <option value="expert">خبير</option>
+                                    <option value="genius">عبقري</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-matrix font-semibold mb-2">🧠 نمط الذكاء:</label>
+                            <select id="generatorPattern" class="w-full bg-black/50 border border-matrix/30 rounded-lg px-4 py-3 text-white focus:border-matrix focus:outline-none">
+                                <option value="analytical">تحليلي</option>
+                                <option value="creative" selected="">إبداعي</option>
+                                <option value="logical">منطقي</option>
+                                <option value="philosophical">فلسفي</option>
+                                <option value="scientific">علمي</option>
+                                <option value="practical">عملي</option>
+                            </select>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" id="generateAnswers" checked="" class="w-4 h-4 text-matrix bg-black border-matrix rounded focus:ring-matrix">
+                                <span class="text-matrix">توليد الأجوبة</span>
+                            </label>
+                            
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" id="generateExplanations" checked="" class="w-4 h-4 text-matrix bg-black border-matrix rounded focus:ring-matrix">
+                                <span class="text-matrix">شرح مفصل</span>
+                            </label>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" id="generateVoice" class="w-4 h-4 text-matrix bg-black border-matrix rounded focus:ring-matrix">
+                                <span class="text-matrix">صوت عربي</span>
+                            </label>
+                            
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" id="generateMultiLang" class="w-4 h-4 text-matrix bg-black border-matrix rounded focus:ring-matrix">
+                                <span class="text-matrix">متعدد اللغات</span>
+                            </label>
+                        </div>
+                        
+                        <button onclick="generateAdvancedContent()" class="w-full bg-matrix text-black py-4 rounded-lg font-bold text-lg hover:bg-neon transition-all animate-pulse-glow">
+                            ⚡ توليد محتوى متطور
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Preview -->
+                <div class="cyber-card p-6 rounded-xl">
+                    <h3 class="text-xl font-bold neon-text mb-6">👁️ معاينة مباشرة</h3>
+                    
+                    <div id="generationProgress" class="hidden mb-6">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <div class="w-6 h-6 border-2 border-matrix border-t-transparent rounded-full animate-spin"></div>
+                            <span class="text-matrix">جاري التوليد...</span>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span>تحليل الموضوع:</span>
+                                <span class="text-matrix" id="progressAnalysis">0%</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>توليد الأسئلة:</span>
+                                <span class="text-matrix" id="progressQuestions">0%</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>إنشاء الأجوبة:</span>
+                                <span class="text-matrix" id="progressAnswers">0%</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>التحسين والمراجعة:</span>
+                                <span class="text-matrix" id="progressOptimization">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="previewArea" class="bg-black/30 rounded-lg p-4 h-64 overflow-y-auto">
+                        <div class="text-center text-gray-500 py-8">
+                            <div class="text-4xl mb-2">⚡</div>
+                            <p>ستظهر المعاينة المباشرة هنا</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-3 mt-4">
+                        <button onclick="exportGeneratedContent()" class="flex-1 cyber-card p-3 rounded-lg hover:animate-pulse-glow transition-all">
+                            💾 تصدير
+                        </button>
+                        <button onclick="saveToDatabase()" class="flex-1 cyber-card p-3 rounded-lg hover:animate-pulse-glow transition-all">
+                            📚 حفظ
+                        </button>
+                        <button onclick="shareContent()" class="flex-1 cyber-card p-3 rounded-lg hover:animate-pulse-glow transition-all">
+                            🔗 مشاركة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Section -->
+    <section id="training" class="relative z-10 container mx-auto px-4 py-8 section hidden">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold neon-text orbitron text-center mb-8">🎯 نظام التدريب الذكي</h2>
+            
+            <!-- Training Dashboard -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="cyber-card p-6 rounded-xl text-center hologram">
+                    <div class="text-3xl font-bold neon-text orbitron">95.7%</div>
+                    <div class="text-sm text-matrix">معدل النجاح</div>
+                </div>
+                <div class="cyber-card p-6 rounded-xl text-center hologram">
+                    <div class="text-3xl font-bold neon-text orbitron">1,247</div>
+                    <div class="text-sm text-matrix">أسئلة مكتملة</div>
+                </div>
+                <div class="cyber-card p-6 rounded-xl text-center hologram">
+                    <div class="text-3xl font-bold neon-text orbitron">47h</div>
+                    <div class="text-sm text-matrix">ساعات التدريب</div>
+                </div>
+                <div class="cyber-card p-6 rounded-xl text-center hologram">
+                    <div class="text-3xl font-bold neon-text orbitron">Level 8</div>
+                    <div class="text-sm text-matrix">المستوى الحالي</div>
+                </div>
+            </div>
+
+            <!-- Training Interface -->
+            <div class="cyber-card p-8 rounded-xl">
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl font-bold neon-text mb-4">جلسة تدريب تفاعلية</h3>
+                    <div class="flex justify-center space-x-4 mb-6">
+                        <button onclick="startAdaptiveTraining()" class="cyber-card px-6 py-3 rounded-lg hover:animate-pulse-glow transition-all">
+                            🧠 تدريب تكيفي
+                        </button>
+                        <button onclick="startVoiceTraining()" class="cyber-card px-6 py-3 rounded-lg hover:animate-pulse-glow transition-all">
+                            🎤 تدريب صوتي
+                        </button>
+                        <button onclick="startVideoTraining()" class="cyber-card px-6 py-3 rounded-lg hover:animate-pulse-glow transition-all">
+                            📹 تدريب مرئي
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Training Content will be loaded here -->
+                <div id="trainingContent" class="text-center text-gray-500 py-12">
+                    <div class="text-6xl mb-4">🎯</div>
+                    <p class="text-xl">اختر نوع التدريب لبدء الجلسة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section id="analytics" class="relative z-10 container mx-auto px-4 py-8 section hidden">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold neon-text orbitron text-center mb-8">📊 التحليلات المتقدمة</h2>
+            
+            <!-- Analytics Dashboard -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Performance Chart -->
+                <div class="cyber-card p-6 rounded-xl hologram">
+                    <h3 class="text-lg font-bold neon-text mb-4">📈 الأداء العام</h3>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold neon-text orbitron mb-2">87.5%</div>
+                        <div class="text-matrix text-sm">متوسط الدرجات</div>
+                        <div class="w-full bg-gray-700 rounded-full h-2 mt-3">
+                            <div class="bg-matrix h-2 rounded-full" style="width: 87.5%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Time Analytics -->
+                <div class="cyber-card p-6 rounded-xl hologram">
+                    <h3 class="text-lg font-bold neon-text mb-4">⏱️ إحصائيات الوقت</h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between">
+                            <span>متوسط وقت الإجابة:</span>
+                            <span class="neon-text">45 ثانية</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>أسرع إجابة:</span>
+                            <span class="neon-text">12 ثانية</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>وقت الجلسة:</span>
+                            <span class="neon-text">2h 34m</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accuracy Breakdown -->
+                <div class="cyber-card p-6 rounded-xl hologram">
+                    <h3 class="text-lg font-bold neon-text mb-4">🎯 دقة الإجابات</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm">سهل:</span>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-16 bg-gray-700 rounded-full h-2">
+                                    <div class="bg-matrix h-2 rounded-full" style="width: 95%"></div>
+                                </div>
+                                <span class="text-matrix text-xs">95%</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm">متوسط:</span>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-16 bg-gray-700 rounded-full h-2">
+                                    <div class="bg-matrix h-2 rounded-full" style="width: 87%"></div>
+                                </div>
+                                <span class="text-matrix text-xs">87%</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm">صعب:</span>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-16 bg-gray-700 rounded-full h-2">
+                                    <div class="bg-matrix h-2 rounded-full" style="width: 72%"></div>
+                                </div>
+                                <span class="text-matrix text-xs">72%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voice Call Modal -->
+    <div id="voiceCallModal" class="fixed inset-0 bg-black/95 backdrop-blur-md flex items-center justify-center z-50 hidden">
+        <div class="cyber-card p-8 rounded-xl max-w-md w-full mx-4 text-center">
+            <div class="azazil-avatar mx-auto mb-6">🤖</div>
+            <h3 class="text-2xl font-bold neon-text orbitron mb-4">مكالمة صوتية مع عزازيل</h3>
+            
+            <div id="voiceCallStatus" class="mb-6">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <div class="voice-wave"></div>
+                    <div class="voice-wave"></div>
+                    <div class="voice-wave"></div>
+                    <div class="voice-wave"></div>
+                    <div class="voice-wave"></div>
+                </div>
+                <p class="text-matrix">جاري الاتصال...</p>
+            </div>
+            
+            <div class="flex justify-center space-x-4">
+                <button onclick="muteCall()" id="muteBtn" class="cyber-card p-3 rounded-lg hover:animate-pulse-glow transition-all">
+                    🔇 كتم الصوت
+                </button>
+                <button onclick="endVoiceCall()" class="bg-red-600 text-white p-3 rounded-lg hover:bg-red-700 transition-all">
+                    📞 إنهاء المكالمة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Call Modal -->
+    <div id="videoCallModal" class="fixed inset-0 video-call-modal flex items-center justify-center z-50 hidden">
+        <div class="w-full max-w-4xl mx-4">
+            <div class="cyber-card p-6 rounded-xl">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold neon-text orbitron">📹 مكالمة فيديو مع عزازيل</h3>
+                    <button onclick="endVideoCall()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-all">
+                        إنهاء المكالمة
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Azazil Video -->
+                    <div class="bg-black/50 rounded-lg p-8 text-center h-64 flex items-center justify-center">
+                        <div>
+                            <div class="azazil-avatar mx-auto mb-4">🤖</div>
+                            <p class="neon-text orbitron">عزازيل</p>
+                            <p class="text-matrix text-sm">يستمع ويراقب</p>
+                        </div>
+                    </div>
+                    
+                    <!-- User Video -->
+                    <div class="bg-black/50 rounded-lg p-8 text-center h-64 flex items-center justify-center">
+                        <div>
+                            <div class="text-6xl mb-4">👤</div>
+                            <p class="text-matrix">الكاميرا معطلة</p>
+                            <button onclick="enableCamera()" class="cyber-card px-4 py-2 rounded-lg mt-2 hover:animate-pulse-glow transition-all">
+                                تشغيل الكاميرا
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Video Controls -->
+                <div class="flex justify-center space-x-4 mt-6">
+                    <button onclick="toggleCamera()" class="cyber-card p-3 rounded-lg hover:animate-pulse-glow transition-all">
+                        📷 الكاميرا
+                    </button>
+                    <button onclick="toggleMicrophone()" class="cyber-card p-3 rounded-lg hover:animate-pulse-glow transition-all">
+                        🎤 الميكروفون
+                    </button>
+                    <button onclick="shareScreen()" class="cyber-card p-3 rounded-lg hover:animate-pulse-glow transition-all">
+                        🖥️ مشاركة الشاشة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let isVoiceCallActive = false;
+        let isVideoCallActive = false;
+        let isRecording = false;
+        let currentSection = 'home';
+        let generatedContent = [];
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            createMatrixRain();
+            startSystemUpdates();
+        });
+
+        function initializeApp() {
+            // Dark mode detection
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.classList.add('dark');
+            }
+            
+            // Initialize speech synthesis
+            if ('speechSynthesis' in window) {
+                console.log('تم تمكين التعرف على الصوت');
+            }
+            
+            // Initialize speech recognition
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                console.log('تم تمكين التعرف على الكلام');
+            }
+
+            showSection('home');
+            updateHomeStats();
+        }
+
+        // Matrix Rain Effect
+        function createMatrixRain() {
+            const matrixBg = document.getElementById('matrixBg');
+            const chars = '01أبتثجحخدذرزسشصضطظعغفقكلمنهويئـة';
+            
+            for (let i = 0; i < 50; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'matrix-rain';
+                drop.style.left = Math.random() * 100 + '%';
+                drop.style.animationDelay = Math.random() * 3 + 's';
+                drop.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                
+                let text = '';
+                for (let j = 0; j < 20; j++) {
+                    text += chars[Math.floor(Math.random() * chars.length)] + '<br>';
+                }
+                drop.innerHTML = text;
+                
+                matrixBg.appendChild(drop);
+            }
+        }
+
+        // System Updates
+        function startSystemUpdates() {
+            setInterval(() => {
+                updateAIStats();
+                updateSystemMetrics();
+            }, 2000);
+        }
+
+        function updateAIStats() {
+            const iq = document.getElementById('azazilIQ');
+            const knowledge = document.getElementById('azazilKnowledge');
+            const speed = document.getElementById('azazilSpeed');
+            
+            if (iq) {
+                const currentIQ = parseInt(iq.textContent);
+                if (currentIQ < 200) {
+                    iq.textContent = Math.min(200, currentIQ + Math.floor(Math.random() * 2));
+                }
+            }
+            
+            if (knowledge) {
+                const currentKnowledge = parseFloat(knowledge.textContent);
+                if (currentKnowledge < 99.9) {
+                    knowledge.textContent = (Math.min(99.9, currentKnowledge + Math.random() * 0.1)).toFixed(1) + '%';
+                }
+            }
+            
+            if (speed) {
+                speed.textContent = (Math.random() * 200 + 400).toFixed(0) + 'ms';
+            }
+        }
+
+        function updateSystemMetrics() {
+            // Update home stats
+            const homeStats = {
+                'homeIQ': () => Math.min(200, parseInt(document.getElementById('homeIQ').textContent.replace('+', '')) + Math.floor(Math.random() * 2)),
+                'homeQuestions': () => Math.min(100000, parseInt(document.getElementById('homeQuestions').textContent.replace(/[+,]/g, '')) + Math.floor(Math.random() * 10)),
+                'homeUsers': () => Math.min(50000, parseInt(document.getElementById('homeUsers').textContent.replace(/[+,]/g, '')) + Math.floor(Math.random() * 5))
+            };
+
+            Object.entries(homeStats).forEach(([id, updateFn]) => {
+                const element = document.getElementById(id);
+                if (element) {
+                    const newValue = updateFn();
+                    element.textContent = newValue.toLocaleString() + '+';
+                }
+            });
+        }
+
+        function updateHomeStats() {
+            // Update home statistics with animation
+            const stats = ['homeIQ', 'homeQuestions', 'homeUsers', 'homeAccuracy'];
+            stats.forEach(stat => {
+                const element = document.getElementById(stat);
+                if (element) {
+                    element.style.animation = 'glow 2s ease-in-out infinite alternate';
+                }
+            });
+        }
+
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            currentSection = sectionId;
+            
+            // Update navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-matrix', 'text-black');
+                btn.classList.add('neon-text');
+            });
+            
+            event.target.classList.add('bg-matrix', 'text-black');
+            event.target.classList.remove('neon-text');
+        }
+
+        // Chat Functions
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            const chatMessages = document.getElementById('chatMessages');
+            
+            // Add user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'flex items-start space-x-3 justify-end';
+            userMessage.innerHTML = `
+                <div class="bg-primary/20 p-3 rounded-lg max-w-xs">
+                    <p class="text-white">${message}</p>
+                </div>
+                <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold">👤</div>
+            `;
+            chatMessages.appendChild(userMessage);
+            
+            input.value = '';
+            
+            // Simulate Azazil thinking
+            setTimeout(() => {
+                const response = generateAzazilResponse(message);
+                const botMessage = document.createElement('div');
+                botMessage.className = 'flex items-start space-x-3';
+                botMessage.innerHTML = `
+                    <div class="w-8 h-8 bg-matrix rounded-full flex items-center justify-center text-black font-bold">🤖</div>
+                    <div class="bg-matrix/20 p-3 rounded-lg flex-1">
+                        <p class="text-matrix">${response}</p>
+                    </div>
+                `;
+                chatMessages.appendChild(botMessage);
+                
+                // Auto-scroll to bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                
+                // Speak response if enabled
+                speakText(response);
+            }, 1000);
+            
+            // Auto-scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function generateAzazilResponse(message) {
+            const responses = {
+                greeting: [
+                    'مرحباً! أنا عزازيل، نظام الذكاء الاصطناعي المتطور. كيف يمكنني مساعدتك اليوم؟',
+                    'أهلاً وسهلاً! أنا هنا لخدمتك بأحدث تقنيات الذكاء الاصطناعي.',
+                    'مرحباً بك في عالم عزازيل! أنا جاهز لمساعدتك في أي شيء تحتاجه.'
+                ],
+                question: [
+                    'سؤال ممتاز! دعني أحلل هذا بعناية وأقدم لك أفضل إجابة ممكنة.',
+                    'هذا سؤال مثير للاهتمام. سأستخدم كامل قوة معالجتي لأجيبك بدقة.',
+                    'سؤالك يستحق إجابة مدروسة. دعني أفكر فيه من جميع الزوايا.'
+                ],
+                help: [
+                    'يمكنني مساعدتك في: التعلم والتدريب، توليد المحتوى، الإجابة على الأسئلة، التحليل والترجمة.',
+                    'أستطيع: إنشاء أسئلة وأجوبة ذكية، التدريب التكيفي، المحادثة الصوتية، تحليل البيانات.',
+                    'خدماتي تشمل: الذكاء الاصطناعي المتطور، معالجة اللغة الطبيعية، التعلم الآلي، والكثير غيرها.'
+                ],
+                compliment: [
+                    'شكراً لك! أنا أتطور باستمرار لأقدم لك أفضل خدمة ممكنة.',
+                    'أقدر كلماتك الطيبة! هدفي هو مساعدتك بأكبر قدر من الكفاءة والذكاء.',
+                    'كلماتك تحفزني! أسعى دائماً لتحسين قدراتي وخدماتي.'
+                ],
+                default: [
+                    'فهمت ما تقول. كيف يمكنني مساعدتك بشكل أكثر تحديداً؟',
+                    'مثير للاهتمام! هل يمكنك توضيح أكثر حتى أستطيع مساعدتك بشكل أفضل؟',
+                    'أنا هنا للمساعدة! اطرح علي أي سؤال أو اطلب أي خدمة.'
+                ]
+            };
+
+            let category = 'default';
+            
+            if (message.match(/مرحبا|أهلا|هلا|السلام|مساء|صباح/i)) {
+                category = 'greeting';
+            } else if (message.includes('؟') || message.match(/ما|كيف|متى|أين|لماذا|من|هل/i)) {
+                category = 'question';
+            } else if (message.match(/مساعدة|ساعد|help|خدمة|قدر/i)) {
+                category = 'help';
+            } else if (message.match(/شكرا|ممتاز|رائع|جميل|أحسنت|مذهل/i)) {
+                category = 'compliment';
+            }
+
+            const categoryResponses = responses[category];
+            return categoryResponses[Math.floor(Math.random() * categoryResponses.length)];
+        }
+
+        // Voice Functions
+        function startVoiceCall() {
+            isVoiceCallActive = true;
+            document.getElementById('voiceCallModal').classList.remove('hidden');
+            
+            setTimeout(() => {
+                document.getElementById('voiceCallStatus').innerHTML = `
+                    <div class="flex items-center justify-center space-x-2 mb-4">
+                        <div class="voice-wave"></div>
+                        <div class="voice-wave"></div>
+                        <div class="voice-wave"></div>
+                        <div class="voice-wave"></div>
+                        <div class="voice-wave"></div>
+                    </div>
+                    <p class="text-matrix">متصل الآن - يمكنك التحدث</p>
+                `;
+                
+                // Simulate Azazil greeting
+                speakText('مرحباً! أنا عزازيل. كيف يمكنني مساعدتك اليوم؟');
+                
+                // Start voice recognition
+                startVoiceRecognition();
+            }, 2000);
+        }
+
+        function endVoiceCall() {
+            isVoiceCallActive = false;
+            document.getElementById('voiceCallModal').classList.add('hidden');
+            stopVoiceRecognition();
+        }
+
+        function startVideoCall() {
+            isVideoCallActive = true;
+            document.getElementById('videoCallModal').classList.remove('hidden');
+            
+            // Simulate video call initialization
+            setTimeout(() => {
+                speakText('مرحباً! يمكنني رؤيتك الآن. كيف يمكنني مساعدتك؟');
+            }, 1000);
+        }
+
+        function endVideoCall() {
+            isVideoCallActive = false;
+            document.getElementById('videoCallModal').classList.add('hidden');
+        }
+
+        function startVoiceRecording() {
+            if (!isRecording) {
+                isRecording = true;
+                document.getElementById('voiceBtn').textContent = '⏹️';
+                document.getElementById('voiceIndicator').classList.remove('hidden');
+                
+                // Start recording logic here
+                startVoiceRecognition();
+            } else {
+                stopVoiceRecording();
+            }
+        }
+
+        function stopVoiceRecording() {
+            isRecording = false;
+            document.getElementById('voiceBtn').textContent = '🎤';
+            document.getElementById('voiceIndicator').classList.add('hidden');
+            stopVoiceRecognition();
+        }
+
+        function toggleVoiceInput() {
+            if (isRecording) {
+                stopVoiceRecording();
+            } else {
+                startVoiceRecording();
+            }
+        }
+
+        // Speech Recognition
+        let recognition;
+
+        function startVoiceRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                
+                recognition.lang = 'ar-SA';
+                recognition.continuous = true;
+                recognition.interimResults = true;
+                
+                recognition.onresult = function(event) {
+                    let finalTranscript = '';
+                    
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        if (event.results[i].isFinal) {
+                            finalTranscript += event.results[i][0].transcript;
+                        }
+                    }
+                    
+                    if (finalTranscript) {
+                        processVoiceInput(finalTranscript);
+                    }
+                };
+                
+                recognition.onerror = function(event) {
+                    console.error('خطأ في التعرف على الصوت:', event.error);
+                    showNotification('خطأ في التعرف على الصوت', 'error');
+                };
+                
+                recognition.start();
+            } else {
+                showNotification('متصفحك لا يدعم التعرف على الصوت', 'warning');
+            }
+        }
+
+        function stopVoiceRecognition() {
+            if (recognition) {
+                recognition.stop();
+            }
+        }
+
+        function processVoiceInput(transcript) {
+            console.log('النص المعترف عليه:', transcript);
+            
+            // Add to chat if in chat mode
+            if (currentSection === 'azazilBot') {
+                document.getElementById('chatInput').value = transcript;
+                sendMessage();
+            } else if (isVoiceCallActive || isVideoCallActive) {
+                // Process voice command
+                const response = generateAzazilResponse(transcript);
+                speakText(response);
+            }
+        }
+
+        // Text to Speech
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ar-SA';
+                utterance.rate = 0.9;
+                utterance.pitch = 1.1;
+                
+                // Try to use Arabic voice
+                const voices = speechSynthesis.getVoices();
+                const arabicVoice = voices.find(voice => voice.lang.includes('ar'));
+                if (arabicVoice) {
+                    utterance.voice = arabicVoice;
+                }
+                
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Content Generation
+        function generateAdvancedContent() {
+            const topic = document.getElementById('generatorTopic').value.trim();
+            const count = parseInt(document.getElementById('generatorCount').value);
+            const level = document.getElementById('generatorLevel').value;
+            const pattern = document.getElementById('generatorPattern').value;
+            const generateAnswers = document.getElementById('generateAnswers').checked;
+            const generateExplanations = document.getElementById('generateExplanations').checked;
+            const generateVoice = document.getElementById('generateVoice').checked;
+
+            if (!topic) {
+                showNotification('يرجى إدخال موضوع للتوليد', 'warning');
+                return;
+            }
+
+            // Show progress
+            document.getElementById('generationProgress').classList.remove('hidden');
+            
+            // Simulate advanced generation process
+            simulateAdvancedGeneration(topic, count, level, pattern, generateAnswers, generateExplanations, generateVoice);
+        }
+
+        function simulateAdvancedGeneration(topic, count, level, pattern, includeAnswers, includeExplanations, includeVoice) {
+            const progressElements = {
+                'progressAnalysis': 0,
+                'progressQuestions': 0,
+                'progressAnswers': 0,
+                'progressOptimization': 0
+            };
+
+            let currentStep = 0;
+            const steps = Object.keys(progressElements);
+            
+            const progressInterval = setInterval(() => {
+                if (currentStep < steps.length) {
+                    const stepName = steps[currentStep];
+                    progressElements[stepName] += Math.random() * 30 + 10;
+                    
+                    if (progressElements[stepName] >= 100) {
+                        progressElements[stepName] = 100;
+                        currentStep++;
+                    }
+                    
+                    document.getElementById(stepName).textContent = Math.floor(progressElements[stepName]) + '%';
+                } else {
+                    clearInterval(progressInterval);
+                    completeGeneration(topic, count, level, pattern, includeAnswers, includeExplanations, includeVoice);
+                }
+            }, 200);
+        }
+
+        function completeGeneration(topic, count, level, pattern, includeAnswers, includeExplanations, includeVoice) {
+            document.getElementById('generationProgress').classList.add('hidden');
+            
+            // Generate advanced content
+            generatedContent = createAdvancedContent(topic, count, level, pattern, includeAnswers, includeExplanations);
+            
+            // Display in preview
+            displayGeneratedContent(generatedContent);
+            
+            // Generate voice if requested
+            if (includeVoice) {
+                speakText(`تم توليد ${count} سؤال حول ${topic} بنجاح`);
+            }
+            
+            showNotification(`تم توليد ${count} سؤال متطور بنجاح!`, 'success');
+        }
+
+        function createAdvancedContent(topic, count, level, pattern, includeAnswers, includeExplanations) {
+            const content = [];
+            
+            const templates = {
+                analytical: [
+                    `حلل العوامل المؤثرة في ${topic}`,
+                    `قارن بين أساليب ${topic} المختلفة`,
+                    `اشرح التطور التاريخي لـ ${topic}`
+                ],
+                creative: [
+                    `ابتكر طرق جديدة لتطبيق ${topic}`,
+                    `تخيل مستقبل ${topic} خلال 50 عاماً`,
+                    `اقترح حلول إبداعية لتحديات ${topic}`
+                ],
+                logical: [
+                    `استنتج القوانين الأساسية لـ ${topic}`,
+                    `برهن صحة نظرية ${topic}`,
+                    `اشتق القواعد المنطقية لـ ${topic}`
+                ],
+                philosophical: [
+                    `ناقش الأبعاد الفلسفية لـ ${topic}`,
+                    `تأمل في معنى ${topic} الوجودي`,
+                    `اكتشف الحكمة وراء ${topic}`
+                ],
+                scientific: [
+                    `اشرح الأسس العلمية لـ ${topic}`,
+                    `صف التجارب المتعلقة بـ ${topic}`,
+                    `حدد المتغيرات في دراسة ${topic}`
+                ],
+                practical: [
+                    `طبق مبادئ ${topic} عملياً`,
+                    `حل مشكلة واقعية باستخدام ${topic}`,
+                    `صمم مشروع قائم على ${topic}`
+                ]
+            };
+
+            const selectedTemplates = templates[pattern] || templates.analytical;
+            
+            for (let i = 0; i < count; i++) {
+                const template = selectedTemplates[i % selectedTemplates.length];
+                const questionText = template.replace(/\${topic}/g, topic);
+                
+                let answer = '';
+                if (includeAnswers) {
+                    answer = generateIntelligentAnswer(questionText, topic, level, pattern);
+                    
+                    if (includeExplanations) {
+                        answer += '\n\n' + generateDetailedExplanation(questionText, topic, pattern);
+                    }
+                }
+                
+                content.push({
+                    id: i + 1,
+                    question: questionText,
+                    answer: answer,
+                    topic: topic,
+                    level: level,
+                    pattern: pattern,
+                    complexity: calculateComplexity(questionText),
+                    estimatedTime: estimateTime(level),
+                    keywords: extractKeywords(questionText, topic),
+                    generated: true,
+                    timestamp: new Date().toISOString()
+                });
+            }
+            
+            return content;
+        }
+
+        function generateIntelligentAnswer(question, topic, level, pattern) {
+            const levelTemplates = {
+                beginner: [
+                    `${topic} هو مفهوم أساسي يُستخدم في...`,
+                    `يمكن تعريف ${topic} ببساطة كـ...`,
+                    `الفكرة الأساسية وراء ${topic} هي...`
+                ],
+                intermediate: [
+                    `${topic} يتضمن عدة جوانب مهمة منها...`,
+                    `لفهم ${topic} بشكل أعمق، نحتاج لدراسة...`,
+                    `العلاقة بين ${topic} والمفاهيم ذات الصلة تتضح من خلال...`
+                ],
+                advanced: [
+                    `${topic} يتطلب تحليلاً معمقاً للعوامل المتداخلة...`,
+                    `النظريات المتقدمة في ${topic} تشير إلى...`,
+                    `التطبيقات المعقدة لـ ${topic} تتطلب فهماً لـ...`
+                ],
+                expert: [
+                    `${topic} في سياقه المتقدم يتطلب إدراكاً لـ...`,
+                    `التحديات المعاصرة في ${topic} تستدعي...`,
+                    `البحوث الحديثة في ${topic} تكشف عن...`
+                ],
+                genius: [
+                    `${topic} يفتح آفاقاً معرفية جديدة تتقاطع مع...`,
+                    `الفهم العميق لـ ${topic} يتطلب تفكيراً متعدد الأبعاد...`,
+                    `${topic} في إطاره الأوسع يرتبط بفلسفة...`
+                ]
+            };
+
+            const patternAdditions = {
+                analytical: 'من خلال التحليل المنهجي والدقيق',
+                creative: 'بطريقة مبتكرة وإبداعية',
+                logical: 'وفقاً للمنطق والاستدلال العقلي',
+                philosophical: 'من منظور فلسفي وتأملي عميق',
+                scientific: 'استناداً إلى المنهج العلمي والأدلة التجريبية',
+                practical: 'من خلال التطبيق العملي والتجربة المباشرة'
+            };
+
+            const levelAnswers = levelTemplates[level] || levelTemplates.intermediate;
+            const baseAnswer = levelAnswers[Math.floor(Math.random() * levelAnswers.length)];
+            const patternAddition = patternAdditions[pattern] || '';
+            
+            return `${baseAnswer} ${patternAddition}، مما يسهم في بناء فهم شامل ومتكامل للموضوع.`;
+        }
+
+        function generateDetailedExplanation(question, topic, pattern) {
+            const explanations = {
+                analytical: `🔍 شرح تحليلي: يهدف هذا السؤال إلى تطوير مهارات التحليل النقدي والتفكير المنهجي حول ${topic}.`,
+                creative: `🎨 شرح إبداعي: يسعى هذا السؤال لتحفيز الخيال والإبداع في التعامل مع ${topic} بطرق غير تقليدية.`,
+                logical: `🧠 شرح منطقي: يركز هذا السؤال على بناء التفكير المنطقي والاستدلال العقلي حول ${topic}.`,
+                philosophical: `🤔 شرح فلسفي: يستهدف هذا السؤال التأمل العميق في الأبعاد الفلسفية والوجودية لـ ${topic}.`,
+                scientific: `🔬 شرح علمي: يهدف هذا السؤال إلى ربط ${topic} بالمنهج العلمي والبحث الأكاديمي الدقيق.`,
+                practical: `⚙️ شرح عملي: يسعى هذا السؤال لتطبيق مفاهيم ${topic} في سياقات عملية وواقعية.`
+            };
+
+            return explanations[pattern] || explanations.analytical;
+        }
+
+        function calculateComplexity(question) {
+            const complexWords = ['تحليل', 'مقارنة', 'تقييم', 'نقد', 'فلسفة', 'نظرية', 'تطبيق', 'استنتاج'];
+            let complexity = 1;
+            
+            complexWords.forEach(word => {
+                if (question.includes(word)) complexity++;
+            });
+            
+            if (question.length > 100) complexity++;
+            if (question.split('؟').length > 2) complexity++;
+            
+            return Math.min(10, complexity);
+        }
+
+        function estimateTime(level) {
+            const times = {
+                beginner: '3-5 دقائق',
+                intermediate: '7-10 دقائق',
+                advanced: '15-20 دقيقة',
+                expert: '25-35 دقيقة',
+                genius: '45-60 دقيقة'
+            };
+            return times[level] || times.intermediate;
+        }
+
+        function extractKeywords(question, topic) {
+            const words = question.split(' ').filter(word => 
+                word.length > 3 && 
+                !['الذي', 'التي', 'كيف', 'ماذا', 'لماذا', 'أين', 'متى'].includes(word)
+            );
+            return [topic, ...words.slice(0, 4)];
+        }
+
+        function displayGeneratedContent(content) {
+            const previewArea = document.getElementById('previewArea');
+            
+            if (content.length === 0) {
+                previewArea.innerHTML = `
+                    <div class="text-center text-gray-500 py-8">
+                        <div class="text-4xl mb-2">⚡</div>
+                        <p>لا يوجد محتوى مولد</p>
+                    </div>
+                `;
+                return;
+            }
+
+            previewArea.innerHTML = content.map((item, index) => `
+                <div class="cyber-card p-4 rounded-lg mb-4 hologram">
+                    <div class="flex justify-between items-start mb-3">
+                        <h4 class="font-bold neon-text">سؤال ${index + 1}</h4>
+                        <div class="flex space-x-2">
+                            <span class="px-2 py-1 bg-matrix/20 text-matrix text-xs rounded">${item.level}</span>
+                            <span class="px-2 py-1 bg-primary/20 text-primary text-xs rounded">${item.pattern}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h5 class="font-semibold text-gray-300 mb-1">❓ السؤال:</h5>
+                        <p class="text-white bg-black/30 p-2 rounded">${item.question}</p>
+                    </div>
+                    
+                    ${item.answer ? `
+                        <div class="mb-3">
+                            <h5 class="font-semibold text-gray-300 mb-1">💡 الإجابة:</h5>
+                            <div class="text-gray-300 bg-black/30 p-2 rounded whitespace-pre-line">${item.answer}</div>
+                        </div>
+                    ` : ''}
+                    
+                    <div class="grid grid-cols-3 gap-2 text-xs">
+                        <div class="text-center">
+                            <span class="font-semibold">التعقيد:</span> ${item.complexity}/10
+                        </div>
+                        <div class="text-center">
+                            <span class="font-semibold">الوقت:</span> ${item.estimatedTime}
+                        </div>
+                        <div class="text-center">
+                            <span class="font-semibold">الكلمات:</span> ${item.keywords.slice(0,2).join(', ')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Quick Actions
+        function startQuickChat() {
+            showSection('azazilBot');
+        }
+
+        function generateQuickContent() {
+            showSection('generator');
+            // Auto-fill some data
+            document.getElementById('generatorTopic').value = 'الذكاء الاصطناعي';
+            document.getElementById('generatorCount').value = '5';
+            generateAdvancedContent();
+        }
+
+        // Video Controls
+        function enableCamera() {
+            showNotification('تم تشغيل الكاميرا', 'success');
+        }
+
+        function toggleCamera() {
+            showNotification('تم تبديل حالة الكاميرا', 'info');
+        }
+
+        function toggleMicrophone() {
+            showNotification('تم تبديل حالة الميكروفون', 'info');
+        }
+
+        function shareScreen() {
+            showNotification('تم بدء مشاركة الشاشة', 'info');
+        }
+
+        function muteCall() {
+            const btn = document.getElementById('muteBtn');
+            if (btn.textContent.includes('كتم')) {
+                btn.innerHTML = '🔊 إلغاء الكتم';
+                showNotification('تم كتم الصوت', 'info');
+            } else {
+                btn.innerHTML = '🔇 كتم الصوت';
+                showNotification('تم إلغاء كتم الصوت', 'info');
+            }
+        }
+
+        // Training Functions
+        function startAdaptiveTraining() {
+            const trainingContent = document.getElementById('trainingContent');
+            trainingContent.innerHTML = `
+                <div class="cyber-card p-6 rounded-xl">
+                    <h3 class="text-xl font-bold neon-text mb-4">🧠 التدريب التكيفي النشط</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div class="bg-black/30 p-4 rounded-lg">
+                                <h4 class="font-semibold text-matrix mb-2">السؤال الحالي:</h4>
+                                <p class="text-white">ما هي أهم تطبيقات الذكاء الاصطناعي في العصر الحديث؟</p>
+                            </div>
+                            <textarea class="w-full bg-black/50 border border-matrix/30 rounded-lg p-3 text-white placeholder-gray-400 h-24" placeholder="اكتب إجابتك هنا..."></textarea>
+                            <div class="flex space-x-3">
+                                <button class="cyber-card px-4 py-2 rounded-lg hover:animate-pulse-glow transition-all">✓ إرسال</button>
+                                <button class="cyber-card px-4 py-2 rounded-lg hover:animate-pulse-glow transition-all">⏭️ تخطي</button>
+                                <button onclick="speakQuestion()" class="cyber-card px-4 py-2 rounded-lg hover:animate-pulse-glow transition-all">🔊 نطق</button>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-black/30 p-4 rounded-lg">
+                                <h4 class="font-semibold text-matrix mb-2">الإحصائيات:</h4>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span>الدقة:</span>
+                                        <span class="neon-text">87%</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>السرعة:</span>
+                                        <span class="neon-text">2.3 دقيقة/سؤال</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>المستوى:</span>
+                                        <span class="neon-text">متقدم</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function startVoiceTraining() {
+            const trainingContent = document.getElementById('trainingContent');
+            trainingContent.innerHTML = `
+                <div class="cyber-card p-6 rounded-xl text-center">
+                    <h3 class="text-xl font-bold neon-text mb-4">🎤 التدريب الصوتي</h3>
+                    <div class="azazil-avatar mx-auto mb-6">🤖</div>
+                    <p class="text-matrix mb-6">اضغط على الميكروفون وأجب على الأسئلة صوتياً</p>
+                    <div class="flex items-center justify-center space-x-2 mb-6">
+                        <div class="voice-wave"></div>
+                        <div class="voice-wave"></div>
+                        <div class="voice-wave"></div>
+                        <div class="voice-wave"></div>
+                        <div class="voice-wave"></div>
+                    </div>
+                    <button onclick="startVoiceTrainingSession()" class="cyber-card px-8 py-4 rounded-lg hover:animate-pulse-glow transition-all text-lg">
+                        🎙️ بدء التدريب الصوتي
+                    </button>
+                </div>
+            `;
+        }
+
+        function startVideoTraining() {
+            const trainingContent = document.getElementById('trainingContent');
+            trainingContent.innerHTML = `
+                <div class="cyber-card p-6 rounded-xl text-center">
+                    <h3 class="text-xl font-bold neon-text mb-4">📹 التدريب المرئي</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-black/30 rounded-lg p-4 h-48 flex items-center justify-center">
+                            <div>
+                                <div class="text-4xl mb-2">📹</div>
+                                <p class="text-matrix">عزازيل يراقب أداءك</p>
+                            </div>
+                        </div>
+                        <div class="bg-black/30 rounded-lg p-4 h-48 flex items-center justify-center">
+                            <div>
+                                <div class="text-4xl mb-2">👤</div>
+                                <p class="text-matrix">كاميرتك</p>
+                                <button onclick="enableCamera()" class="cyber-card px-4 py-2 rounded-lg mt-2">تشغيل</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="startVideoTrainingSession()" class="cyber-card px-8 py-4 rounded-lg hover:animate-pulse-glow transition-all text-lg mt-6">
+                        📹 بدء التدريب المرئي
+                    </button>
+                </div>
+            `;
+        }
+
+        function speakQuestion() {
+            speakText('ما هي أهم تطبيقات الذكاء الاصطناعي في العصر الحديث؟');
+        }
+
+        function startVoiceTrainingSession() {
+            speakText('مرحباً بك في جلسة التدريب الصوتي. سأطرح عليك أسئلة ويمكنك الإجابة صوتياً.');
+            startVoiceRecognition();
+        }
+
+        function startVideoTrainingSession() {
+            speakText('مرحباً بك في جلسة التدريب المرئي. يمكنني الآن رؤيتك وتحليل أداءك.');
+        }
+
+        // Export Functions
+        function exportGeneratedContent() {
+            if (generatedContent.length === 0) {
+                showNotification('لا يوجد محتوى للتصدير', 'warning');
+                return;
+            }
+            
+            const dataStr = JSON.stringify(generatedContent, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `azazil_content_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+            
+            showNotification('تم تصدير المحتوى بنجاح', 'success');
+        }
+
+        function saveToDatabase() {
+            if (generatedContent.length === 0) {
+                showNotification('لا يوجد محتوى للحفظ', 'warning');
+                return;
+            }
+            
+            // Simulate saving to database
+            showNotification('تم حفظ المحتوى في قاعدة البيانات', 'success');
+        }
+
+        function shareContent() {
+            if (generatedContent.length === 0) {
+                showNotification('لا يوجد محتوى للمشاركة', 'warning');
+                return;
+            }
+            
+            const shareText = `تم توليد ${generatedContent.length} سؤال ذكي بواسطة عزازيل`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'محتوى عزازيل',
+                    text: shareText,
+                    url: window.location.href
+                });
+            } else {
+                // Fallback to clipboard
+                navigator.clipboard.writeText(shareText).then(() => {
+                    showNotification('تم نسخ رابط المشاركة', 'success');
+                });
+            }
+        }
+
+        // Additional Functions
+        function analyzeText() {
+            showNotification('جاري تحليل النص...', 'info');
+            setTimeout(() => {
+                showNotification('تم تحليل النص بنجاح', 'success');
+            }, 2000);
+        }
+
+        function translateText() {
+            showNotification('جاري الترجمة...', 'info');
+            setTimeout(() => {
+                showNotification('تم الترجمة بنجاح', 'success');
+            }, 1500);
+        }
+
+        // Notification System
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            const colors = {
+                success: 'bg-matrix text-black',
+                error: 'bg-red-500 text-white',
+                warning: 'bg-yellow-500 text-black',
+                info: 'bg-primary text-white'
+            };
+            
+            notification.className = `fixed top-4 right-4 ${colors[type]} px-6 py-3 rounded-lg shadow-lg z-50 transition-all duration-300 transform translate-x-full`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Animate out and remove
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Keyboard Shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Enter to send message in chat
+            if (e.key === 'Enter' && document.getElementById('chatInput') === document.activeElement) {
+                e.preventDefault();
+                sendMessage();
+            }
+            
+            // Space to toggle voice in voice mode
+            if (e.code === 'Space' && (isVoiceCallActive || isVideoCallActive)) {
+                e.preventDefault();
+                toggleVoiceInput();
+            }
+            
+            // Escape to close modals
+            if (e.key === 'Escape') {
+                if (isVoiceCallActive) endVoiceCall();
+                if (isVideoCallActive) endVideoCall();
+            }
+        });
+
+        // Initialize speech synthesis voices
+        window.speechSynthesis.onvoiceschanged = function() {
+            const voices = speechSynthesis.getVoices();
+            console.log('الأصوات المتاحة:', voices.filter(v => v.lang.includes('ar')));
+        };
+    </script>
+
+
+</body></html>
